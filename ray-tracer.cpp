@@ -78,7 +78,7 @@ float trace_ray_distance(Vector3 orgin, Vector3 direction)
   return closest_t;
 }
 
-Vector3 trace_ray(Vector3 orgin, Vector3 direction, int bounces = 1)
+Vector3 trace_ray(Vector3 orgin, Vector3 direction, int bounces = 4)
 {
   Vector3 color = Vector3{background_color.x, background_color.y, background_color.z};
   if (bounces <= 0)
@@ -162,9 +162,9 @@ Vector3 trace_ray(Vector3 orgin, Vector3 direction, int bounces = 1)
 int main()
 {
   // setup camera
-  Vector3 camera_orgin = Vector3{0, 0, 2};
-  Vector3 camera_lookat = Vector3{0, 0, 0};
-  Vector3 camera_up = Vector3{0, 1, 0};
+  Vector3 camera_orgin = Vector3{-5, 15, 3};
+  Vector3 camera_lookat = Vector3{0, 0, .8};
+  Vector3 camera_up = Vector3{0, 0, 1};
   Vector3 camera_offset = Vector3{0, 0, 0};
 
   Vector3 camera_y = camera_up;
@@ -172,26 +172,14 @@ int main()
   Vector3 camera_x = camera_z.cross(camera_y);
 
   Matrix camera_matrix = Matrix{
-      camera_x.x,
-      camera_x.y,
-      camera_x.z,
-      camera_offset.x, //
-      camera_y.x,
-      camera_y.y,
-      camera_y.z,
-      camera_offset.y, //
-      camera_z.x,
-      camera_z.y,
-      camera_z.z,
-      camera_offset.z, //
-      0,
-      0,
-      0,
-      0, //
+      camera_x.x, camera_x.y, camera_x.z, camera_offset.x, //
+      camera_y.x, camera_y.y, camera_y.z, camera_offset.y, //
+      camera_z.x, camera_z.y, camera_z.z, camera_offset.z, //
+      0,          0,           0,         0, //
   };
 
   /// Parse Obj File
-  string file = "objs/zOffsetSphere.obj";
+  string file = "objs/Train.obj";
   vector<string> lines = readLines(file);
 
   vector<vector<float>> vectors = {};
