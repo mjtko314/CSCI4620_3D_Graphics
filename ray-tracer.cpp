@@ -128,7 +128,7 @@ Vector3 trace_ray(Vector3 orgin, Vector3 direction, int bounces = 4)
       // I'm in the triangle
       closest_t = t;
 
-      Vector3 base_color = Vector3{100, 0, 0};
+      Vector3 base_color = Vector3{110, 58, 13};
       Vector3 light_direction = Vector3{.5, 1, .1}.normalize();
 
       Vector3 ambient = base_color * .1;
@@ -137,7 +137,9 @@ Vector3 trace_ray(Vector3 orgin, Vector3 direction, int bounces = 4)
       float strength = max(0.f, light_direction.dot(normal));
 
       Vector3 diffuse = base_color * strength;
-      if (trace_ray_distance(collision_point, light_direction) != INFINITY)
+
+      Vector3 orgin = collision_point + light_direction * .001;
+      if (trace_ray_distance(orgin, light_direction) != INFINITY)
       {
         diffuse = Vector3{0, 0, 0};
       }
