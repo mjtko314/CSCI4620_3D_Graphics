@@ -149,7 +149,8 @@ Vector3 trace_ray(Vector3 orgin, Vector3 direction, int bounces = 4)
       if (true)
       {
         Vector3 reflective_direction = direction - normal * 2 * normal.dot(direction);
-        reflective = trace_ray(collision_point, reflective_direction, bounces - 1) * .5;
+        Vector3 reflective_origin = collision_point + normal * 0.001;
+        reflective = trace_ray(reflective_origin, reflective_direction, bounces - 1) * .5;
         diffuse *= .5;
         ambient *= .5;
       }
@@ -164,9 +165,11 @@ Vector3 trace_ray(Vector3 orgin, Vector3 direction, int bounces = 4)
 int main()
 {
   // setup camera
-  Vector3 camera_orgin = Vector3{-5, 15, 3};
-  Vector3 camera_lookat = Vector3{0, 0, .8};
-  Vector3 camera_up = Vector3{0, 0, 1};
+  // Vector3 camera_orgin = Vector3{-5, 15, 3};
+  // Vector3 camera_lookat = Vector3{0, 0, .8};
+  Vector3 camera_orgin = Vector3{0, 0, 4};
+  Vector3 camera_lookat = Vector3{0, 0, 0};
+  Vector3 camera_up = Vector3{0, 1, 0};
   Vector3 camera_offset = Vector3{0, 0, 0};
 
   Vector3 camera_y = camera_up;
@@ -181,7 +184,7 @@ int main()
   };
 
   /// Parse Obj File
-  string file = "objs/Train.obj";
+  string file = "objs/Sphere.obj";
   vector<string> lines = readLines(file);
 
   vector<vector<float>> vectors = {};
@@ -323,8 +326,10 @@ int main()
 
         /// Figure out our index in the 1d array of pixels
         int index = y * w * 3 + x * 3; 
+
+
         
-        Vector3 rightHandVector = ((camera_lookat - camera_orgin).cross(camera_up)).normalize();
+      Vector3 rightHandVector = ((camera_lookat - camera_orgin).cross(camera_up)).normalize();
       for (int s = 0; s < samples; s++)
       {
         x_offset = distrib(gen);
